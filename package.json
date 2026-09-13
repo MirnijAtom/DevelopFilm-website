@@ -5,7 +5,10 @@
     "main": "index.js",
     "scripts": {
       "start:tailwind": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --watch",
-      "build:tailwind": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --minify"
+      "build:tailwind": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --minify",
+      "build:pages": "node ./scripts/generate-film-pages.mjs",
+      "build": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --minify && node ./scripts/generate-film-pages.mjs",
+      "check": "node ./scripts/check-generated-pages.mjs"
     },
     "keywords": [
       "landing",

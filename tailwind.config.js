@@ -3,9 +3,9 @@ module.exports = {
 	prefix: 'tw-',
 	important: false,
 	content: [
-		"**/*.{html, jsx, js}",
-		"**/*.js",
-		"**/*.html",
+		"./*.html",
+		"./index.js",
+		"./developing-times/**/*.html",
 	],
 	darkMode: 'class',
 	theme: {
@@ -18,4 +18,3 @@ module.exports = {
 	},
 	plugins: [],
 }
-
