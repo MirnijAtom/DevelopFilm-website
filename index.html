@@ -1,24 +1,9 @@
 <!doctype html>
 <html lang="en">
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "DevelopFilm",
-  "operatingSystem": "iOS",
-  "applicationCategory": "PhotographyApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "url": "https://developfilm.app"
-}
-</script>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>DevelopFilm | Black & White Film Development Timer App</title>
+        <title>DevelopFilm | Black &amp; White Film Development Timer App</title>
         <meta
             name="description"
             content="Develop black and white film with confidence using DevelopFilm: iOS darkroom timer, official datasheets, push/pull adjustments, and a development journal."
@@ -34,24 +19,30 @@
         <!-- Open Graph -->
         <meta
             property="og:title"
-            content="DevelopFilm | Black & White Film Development Timer App"
+            content="DevelopFilm | Black &amp; White Film Development Timer App"
         />
         <meta
             property="og:description"
             content="iOS darkroom timer with official datasheets, push/pull adjustments, and a journal for black and white film."
         />
-        <meta property="og:url" content="https://developfilm.app" />
+        <meta property="og:url" content="https://developfilm.app/" />
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="DevelopFilm" />
+        <meta property="og:locale" content="en_US" />
         <meta
             property="og:image"
             content="https://developfilm.app/assets/og-image.jpg"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="DevelopFilm black and white film development timer app"
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
             name="twitter:title"
-            content="DevelopFilm | Black & White Film Development Timer App"
+            content="DevelopFilm | Black &amp; White Film Development Timer App"
         />
         <meta
             name="twitter:description"
@@ -61,9 +52,19 @@
             name="twitter:image"
             content="https://developfilm.app/assets/og-image.jpg"
         />
+        <meta
+            name="twitter:image:alt"
+            content="DevelopFilm black and white film development timer app"
+        />
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/logoColor.png">
         <link rel="icon" type="image/png" sizes="192x192" href="/assets/logo/logoColor.png">
 
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&amp;display=swap"
+        />
         <link rel="stylesheet" href="./css/tailwind-build.css" />
         <link rel="stylesheet" href="css/index.css" />
 
@@ -74,15 +75,83 @@
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         />
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebSite",
+              "@id": "https://developfilm.app/#website",
+              "url": "https://developfilm.app/",
+              "name": "DevelopFilm",
+              "inLanguage": "en"
+            },
+            {
+              "@type": "MobileApplication",
+              "@id": "https://developfilm.app/#app",
+              "name": "DevelopFilm: Darkroom Lab",
+              "description": "An iOS darkroom timer with official film development times, push and pull adjustments, and a development journal.",
+              "operatingSystem": "iOS, iPadOS",
+              "applicationCategory": "PhotographyApplication",
+              "url": "https://developfilm.app/",
+              "downloadUrl": "https://apps.apple.com/us/app/developfilm-darkroom-lab/id6749870154",
+              "image": "https://developfilm.app/assets/og-image.jpg",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://developfilm.app/#faq",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Where do the development times come from?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Development times are taken from official manufacturer datasheets and trusted published sources. The app also links to the original datasheets where available."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "How does push and pull affect the time?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "DevelopFilm adjusts times using standard push and pull multipliers, based on common darkroom practice and manufacturer guidance when available. You can always override the final time."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Why can times differ between people?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Temperature accuracy, agitation style, tank type, dilution, and water chemistry can all shift results. Treat times as a starting point, then log what worked for your setup."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Can I add my own times and notes?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes. You can save your own adjustments, notes, and results in the journal so you can repeat the look later."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+        </script>
     </head>
     <body class="tw-flex tw-min-h-[100vh] tw-flex-col tw-bg-white tw-text-black">
         <header
             class="tw-max-w-lg:tw-px-4 tw-max-w-lg:tw-mr-auto tw-absolute tw-top-0 tw-z-20 tw-flex tw-h-[60px] tw-w-full tw-bg-opacity-0 tw-px-[5%] lg:tw-justify-around"
         >
-            <a class="tw-h-[50px] tw-w-[50px] tw-p-[4px]" href="">
+            <a class="tw-h-[50px] tw-w-[50px] tw-p-[4px]" href="/" aria-label="DevelopFilm home">
                 <img
-                    src="./assets/logo/logo black2.svg"
-                    alt="logo"
+                    src="./assets/logo/logo%20black2.svg"
+                    alt=""
                     class="tw-object tw-h-full tw-w-full"
                 />
             </a>
@@ -90,15 +159,16 @@
                 class="collapsible-header animated-collapse max-lg:tw-shadow-md"
                 id="collapsed-header-items"
             >
-                <div
+                <nav
                     class="tw-flex tw-h-full tw-w-max tw-gap-5 tw-text-base max-lg:tw-mt-[30px] max-lg:tw-flex-col max-lg:tw-place-items-end max-lg:tw-gap-5 lg:tw-mx-auto lg:tw-place-items-center"
+                    aria-label="Primary navigation"
                 >
                     <a class="header-links" href="#features"> Features </a>
                     <a class="header-links" href="#book"> Download </a>
                     <a class="header-links" href="mailto:support@developfilm.app">
                         Support
                     </a>
-                </div>
+                </nav>
                 <div
                     class="tw-mx-4 tw-flex tw-place-items-center tw-gap-[20px] tw-text-base max-md:tw-w-full max-md:tw-flex-col max-md:tw-place-content-center"
                 >
@@ -116,10 +186,13 @@
                 class="bi bi-list tw-absolute tw-right-3 tw-top-3 tw-z-50 tw-text-3xl tw-text-black lg:tw-hidden"
                 onclick="toggleHeader()"
                 aria-label="menu"
+                aria-expanded="false"
+                aria-controls="collapsed-header-items"
                 id="collapse-btn"
             ></button>
         </header>
 
+        <main>
         <section
             class="hero-section tw-relative tw-flex tw-min-h-[100vh] tw-w-full tw-max-w-[100vw] tw-flex-col tw-overflow-hidden max-md:tw-mt-[50px]"
             id="hero-section"
@@ -175,9 +248,12 @@
                         <div class="tw-overflow-hidden">
                             <img
                                 src="./assets/images/home/phone.png"
-                                alt="phone"
+                                alt="DevelopFilm app timer screen on an iPhone"
+                                width="1103"
+                                height="2269"
+                                fetchpriority="high"
+                                decoding="async"
                                 class="tw-h-full"
-                                srcset=""
                             />
                         </div>
                     </div>
@@ -326,7 +402,7 @@
 
                     <div class="carousel-img tw-h-[30px] tw-w-[150px]">
                         <img
-                            src="./assets/images/brand-logos/cinestill.svg"
+                            src="./assets/images/brand-logos/cinestill.png"
                             alt="CineStill"
                             class="tw-h-full tw-w-full tw-object-contain tw-opacity-70 hover:tw-opacity-100 tw-transition-opacity"
                         />
@@ -431,6 +507,10 @@
                         <img
                             src="./assets/images/home/phone2.png"
                             alt="DevelopFilm screens"
+                            width="1103"
+                            height="2269"
+                            loading="lazy"
+                            decoding="async"
                             class="tw-h-full tw-w-full tw-object-contain"
                         />
                     </div>
@@ -438,23 +518,56 @@
             </div>
         </section>
 
-        <section
+        <div
             class="tw-relative tw-mt-10 tw-flex tw-min-h-[20vh] tw-w-full tw-max-w-[100vw] tw-flex-col tw-place-items-center lg:tw-p-6"
         >
             <div
                 class="tw-w-full tw-flex tw-mt-8 tw-h-fit tw-max-w-[100vw] tw-overflow-hidden tw-relative"
             >
                 <div class="edge-gradient tw-z-10 tw-absolute tw-w-full tw-h-full tw-left-0"></div>
-                <div class="countries-container scroller tw-flex tw-w-full tw-gap-3" data-direction="right"></div>
+                <div class="countries-container scroller tw-flex tw-w-full tw-gap-3" data-direction="right">
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak Tri X 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford HP5 Plus 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fomapan 100 Classic</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford Delta 100</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kentmere 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak T Max 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford FP4 Plus 125</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Rollei Retro 400S</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fujifilm Neopan Acros 100 II</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fomapan 400 Action</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford Delta 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kentmere 100</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak T Max 100</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Bergger Pancro 400</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fomapan 200 Creative</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Adox CHS 100 II</div>
+                </div>
             </div>
 
             <div
                 class="tw-w-full tw-flex tw-relative tw-h-fit tw-mt-8 tw-max-w-[100vw] tw-overflow-hidden"
             >
                 <div class="edge-gradient tw-z-10 tw-absolute tw-w-full tw-h-full tw-left-0"></div>
-                <div class="places-container scroller tw-flex tw-w-full tw-gap-3" data-direction="left" data-speed="slow"></div>
+                <div class="places-container scroller tw-flex tw-w-full tw-gap-3" data-direction="left" data-speed="slow">
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Rodinal</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak D 76</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford ID 11</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak HC 110</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford DD X</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Adox Adonal</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Kodak XTOL</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fomadon R09</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">CineStill DF96</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilford Microphen</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Diafine</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Ilfotec HC</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Tetenal Ultrafin</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Fomadon Excel</div>
+                    <div class="tw-min-w-fit tw-p-2 tw-px-3 tw-w-max tw-h-[50px] tw-border-solid tw-border-[1px] tw-flex tw-rounded-md tw-border-black tw-place-items-center tw-place-content-center tw-overflow-clip sliding-image">Pyrocat HD</div>
+                </div>
             </div>
-        </section>
+        </div>
 
         <section
             class="tw-w-full tw-flex tw-flex-col tw-place-content-center tw-place-items-center tw-px-[10%] tw-p-6 tw-gap-8 tw-overflow-hidden tw-min-h-[30vh]"
@@ -472,6 +585,10 @@
                 <img
                     src="./assets/images/brand-logos/app-store-badge.png"
                     alt="Download on the App Store"
+                    width="486"
+                    height="162"
+                    loading="lazy"
+                    decoding="async"
                     class="tw-h-[50px]"
                 />
             </a>
@@ -480,64 +597,80 @@
         <section
             class="tw-flex tw-w-full tw-flex-col tw-place-content-center tw-place-items-center tw-gap-[10%] tw-p-[5%] tw-px-[10%]"
         >
-            <h3 class="tw-text-4xl tw-font-medium tw-text-gray-800 max-md:tw-text-2xl">
-                Faq
-            </h3>
+            <h2 class="tw-text-4xl tw-font-medium tw-text-gray-800 max-md:tw-text-2xl">
+                FAQ
+            </h2>
 
             <div
                 class="tw-mt-5 tw-flex tw-min-h-[300px] tw-w-full tw-max-w-[850px] tw-flex-col tw-gap-4"
             >
                 <div class="faq tw-w-full">
-                    <div
+                    <h3><button
                         class="faq-accordion tw-flex tw-w-full tw-select-none tw-text-xl max-md:tw-text-lg"
+                        type="button"
+                        id="faq-times-button"
+                        aria-expanded="false"
+                        aria-controls="faq-times"
                     >
                         <span>Where do the development times come from?</span>
-                        <i class="bi bi-plus tw-ml-auto tw-font-semibold"></i>
-                    </div>
-                    <div class="content">
-                        Development times are taken from official manufacturer datasheets and trusted published sources. The app also links to the original datasheets where available.
+                        <i class="bi bi-plus tw-ml-auto tw-font-semibold" aria-hidden="true"></i>
+                    </button></h3>
+                    <div class="content" id="faq-times" role="region" aria-labelledby="faq-times-button">
+                        <p>Development times are taken from official manufacturer datasheets and trusted published sources. The app also links to the original datasheets where available.</p>
                     </div>
                 </div>
 
                 <div class="faq tw-w-full">
-                    <div
+                    <h3><button
                         class="faq-accordion tw-flex tw-w-full tw-select-none tw-text-xl max-md:tw-text-lg"
+                        type="button"
+                        id="faq-push-pull-button"
+                        aria-expanded="false"
+                        aria-controls="faq-push-pull"
                     >
                         <span>How does push and pull affect the time?</span>
-                        <i class="bi bi-plus tw-ml-auto tw-font-semibold"></i>
-                    </div>
-                    <div class="content">
-                        DevelopFilm adjusts times using standard push and pull multipliers, based on common darkroom practice and manufacturer guidance when available. You can always override the final time.
+                        <i class="bi bi-plus tw-ml-auto tw-font-semibold" aria-hidden="true"></i>
+                    </button></h3>
+                    <div class="content" id="faq-push-pull" role="region" aria-labelledby="faq-push-pull-button">
+                        <p>DevelopFilm adjusts times using standard push and pull multipliers, based on common darkroom practice and manufacturer guidance when available. You can always override the final time.</p>
                     </div>
                 </div>
 
                 <div class="faq tw-w-full">
-                    <div
+                    <h3><button
                         class="faq-accordion tw-flex tw-w-full tw-select-none tw-text-xl max-md:tw-text-lg"
+                        type="button"
+                        id="faq-variation-button"
+                        aria-expanded="false"
+                        aria-controls="faq-variation"
                     >
                         <span>Why can times differ between people?</span>
-                        <i class="bi bi-plus tw-ml-auto tw-font-semibold"></i>
-                    </div>
-                    <div class="content">
-                        Temperature accuracy, agitation style, tank type, dilution, and water chemistry can all shift results. Treat times as a starting point, then log what worked for your setup.
+                        <i class="bi bi-plus tw-ml-auto tw-font-semibold" aria-hidden="true"></i>
+                    </button></h3>
+                    <div class="content" id="faq-variation" role="region" aria-labelledby="faq-variation-button">
+                        <p>Temperature accuracy, agitation style, tank type, dilution, and water chemistry can all shift results. Treat times as a starting point, then log what worked for your setup.</p>
                     </div>
                 </div>
 
                 <div class="faq tw-w-full">
-                    <div
+                    <h3><button
                         class="faq-accordion tw-flex tw-w-full tw-select-none tw-text-xl max-md:tw-text-lg"
+                        type="button"
+                        id="faq-custom-times-button"
+                        aria-expanded="false"
+                        aria-controls="faq-custom-times"
                     >
                         <span>Can I add my own times and notes?</span>
-                        <i class="bi bi-plus tw-ml-auto tw-font-semibold"></i>
-                    </div>
-                    <div class="content">
-                        Yes. You can save your own adjustments, notes, and results in the journal so you can repeat the look later.
+                        <i class="bi bi-plus tw-ml-auto tw-font-semibold" aria-hidden="true"></i>
+                    </button></h3>
+                    <div class="content" id="faq-custom-times" role="region" aria-labelledby="faq-custom-times-button">
+                        <p>Yes. You can save your own adjustments, notes, and results in the journal so you can repeat the look later.</p>
                     </div>
                 </div>
             </div>
 
             <div class="tw-mt-20 tw-flex tw-flex-col tw-place-items-center tw-gap-4">
-                <div class="tw-text-3xl max-md:tw-text-2xl">Still have questions?</div>
+                <h3 class="tw-text-3xl max-md:tw-text-2xl">Still have questions?</h3>
                 <a
                     href="mailto:support@developfilm.app?subject=DevelopFilm%20Support"
                     class="btn !tw-rounded-full !tw-bg-black"
@@ -546,6 +679,7 @@
                 </a>
             </div>
         </section>
+        </main>
 
         <footer
             class="tw-mt-auto tw-flex tw-w-full tw-place-content-around tw-gap-3 tw-p-[5%] tw-px-[10%] tw-text-white max-md:tw-flex-col"
@@ -554,9 +688,9 @@
                 class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-place-items-center tw-gap-6 max-md:tw-w-full"
             >
                 <img
-                    src="./assets/logo/logo black2.svg"
-                    alt="logo"
-                    srcset=""
+                    src="./assets/logo/logo%20black2.svg"
+                    alt="DevelopFilm"
+                    loading="lazy"
                     class="tw-max-w-[120px]"
                 />
             </div>
@@ -564,8 +698,8 @@
             <div class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-gap-4">
                 <h2 class="tw-text-3xl max-md:tw-text-xl">Links</h2>
                 <div class="tw-flex tw-flex-col tw-gap-3 max-md:tw-text-sm">
-                    <a href="#features" class="footer-link">Features</a>
-                    <a href="#book" class="footer-link">Download</a>
+                    <a href="/#features" class="footer-link">Features</a>
+                    <a href="/#book" class="footer-link">Download</a>
                     <a href="mailto:support@developfilm.app" class="footer-link">Support</a>
                 </div>
             </div>
@@ -573,8 +707,8 @@
             <div class="tw-flex tw-h-full tw-w-[250px] tw-flex-col tw-gap-4">
                 <h2 class="tw-text-3xl max-md:tw-text-xl">Legal</h2>
                 <div class="tw-flex tw-flex-col tw-gap-3 max-md:tw-text-sm">
-                    <a href="privacy.html" class="footer-link">Privacy</a>
-                    <a href="impressum.html" class="footer-link">Impressum</a>
+                    <a href="/privacy.html" class="footer-link">Privacy</a>
+                    <a href="/impressum.html" class="footer-link">Impressum</a>
                 </div>
             </div>
         </footer>
@@ -591,20 +725,6 @@
             crossorigin="anonymous"
             referrerpolicy="no-referrer"
         ></script>
-
-        <script
-            src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"
-            integrity="sha512-Ysw1DcK1P+uYLqprEAzNQJP+J4hTx4t/3X2nbVwszao8wD+9afLjBQYjz7Uk4ADP+Er++mJoScI42ueGtQOzEA=="
-            crossorigin="anonymous"
-            referrerpolicy="no-referrer"
-        ></script>
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css"
-            integrity="sha512-rd0qOHVMOcez6pLWPVFIv7EfSdGKLt+eafXh4RO/12Fgr41hDQxfGvoi1Vy55QIVcQEujUE1LQrATCLl2Fs+ag=="
-            crossorigin="anonymous"
-            referrerpolicy="no-referrer"
-        />
 
         <script src="./index.js"></script>
     </body>

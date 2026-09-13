@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
-
 :root{
 
     --bg-color: #fff;
@@ -83,11 +81,7 @@ header > .collapsible-header{
   }
   
   .scroller[data-direction="left"] {
-      animation-direction: forwards;
-  }
-  
-  .scroller[data-direction="left"] {
-      animation-direction: forwards;
+      animation-direction: normal;
   }
   
   .scroller[data-speed="fast"]{
@@ -173,10 +167,6 @@ header > .collapsible-header{
     cursor: pointer;
 }
 
-.btn:hover{
-
-}
-
 .btn:disabled{
     cursor: default;
 }
@@ -238,6 +228,10 @@ header > .collapsible-header{
     border: 1px solid #000;
 }
 
+.faq h3 {
+    margin: 0;
+}
+
 .faq-accordion {
     background-color: inherit;
     color: #000000;
@@ -259,11 +253,6 @@ header > .collapsible-header{
     text-align: justify;
     max-height: 0px;
     transition: max-height 0.4s, padding 0.4s;
-}
-
-.faq-accordion.active,
-.faq-accordion:hover {
-    /* background-color: #2e2c2c; */
 }
 
 @media not all and (min-width: 1024px) {
@@ -291,4 +280,15 @@ header > .collapsible-header{
         color: rgb(255, 255, 255);
     }
     
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroller,
+    .carousel {
+        animation: none;
+    }
 }

@@ -1,12 +1,11 @@
 {
-    "name": "landing-pages",
+    "name": "developfilm-website",
     "version": "1.0.0",
-    "description": "beautiful landing pages",
+    "description": "Marketing and legal website for DevelopFilm.",
     "main": "index.js",
     "scripts": {
-      "start:tailwind": "cross-env NODE_ENV=development tailwindcss --postcss -i tailwind.css -o tailwind-runtime.css -w",
-      "build:tailwind": "cross-env NODE_ENV=production tailwindcss --postcss -i tailwind.css -o tailwind-build.css --minify",
-      "test": "echo \"Error: no test specified\" && exit 1"
+      "start:tailwind": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --watch",
+      "build:tailwind": "tailwindcss -i ./css/tailwind.css -o ./css/tailwind-build.css --minify"
     },
     "keywords": [
       "landing",
@@ -15,7 +14,7 @@
       "design",
       "websites"
     ],
-    "author": "Paul",
+    "author": "Aleksandrs Bertulis",
     "license": "MIT",
     "devDependencies": {
       "tailwindcss": "^3.4.1"
@@ -25,4 +24,3 @@
       "postcss-simple-vars": "^7.0.1"
     }
   }
-  
