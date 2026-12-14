@@ -1,0 +1,13 @@
+{
+  "ilford/hp5-plus": {
+    "displayName": "HP5 Plus",
+    "url": "https://www.ilfordphoto.com/amfile/file/download/file/1903/product/691/",
+    "label": "Ilford HP5 Plus technical information",
+    "context": "HP5 Plus is rated ISO 400. If you metered at 800, 1600 or 3200, use the matching EI table to see which developers have a listed time at that setting."
+  },
+  "kodak/tri-x-400": {
+    "url": "https://kodakprofessional.com/sites/default/files/wysiwyg/film/f4017_trix_320400.pdf",
+    "label": "Kodak TRI-X technical data (F-4017)",
+    "context": "TRI-X 400 is rated ISO 400. Use the 400 table when you shot at box speed. The 1600 and 3200 tables cover the push-processing combinations in the dataset."
+  }
+}

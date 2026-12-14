@@ -1,4 +1,4 @@
-import { readFile, mkdir, rm, writeFile } from "node:fs/promises"
+import { readFile, mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
@@ -7,12 +7,8 @@ const projectRoot = path.resolve(scriptDirectory, "..")
 const dataPath = path.join(projectRoot, "data", "devtimes.json")
 const outputRoot = path.join(projectRoot, "developing-times")
 const siteUrl = "https://developfilm.app"
-const requestedLimitArgument = process.argv.find((argument) => argument.startsWith("--limit="))
-const requestedLimit = requestedLimitArgument
-    ? Number.parseInt(requestedLimitArgument.split("=")[1], 10)
-    : undefined
-
 const rawData = JSON.parse(await readFile(dataPath, "utf8"))
+const filmReferences = JSON.parse(await readFile(path.join(projectRoot, "data", "film-references.json"), "utf8"))
 
 function escapeHtml(value) {
     return String(value)
@@ -185,8 +181,17 @@ function renderFilmPage(film, allFilms) {
     const developers = new Set(rows.map((row) => row.developer))
     const speedKeys = Object.keys(film.speeds).sort(sortNaturally)
     const canonical = `${siteUrl}/developing-times/${film.producerSlug}/${film.filmSlug}/`
-    const title = `${film.name} Development Times | DevelopFilm`
-    const description = `Development times for ${film.producer} ${film.name}: ${rows.length} combinations across ISO ${speedKeys.join(", ")} with ${developers.size} developers.`
+    const reference = filmReferences[`${film.producerSlug}/${film.filmSlug}`]
+    const filmLabel = `${film.producer} ${reference?.displayName ?? film.name}`
+    const title = `${filmLabel} Development Times | DevelopFilm`
+    const description = `Darkroom development chart for ${filmLabel}. Compare developers, dilutions and times for exposure ${speedKeys.length === 1 ? "index" : "indices"} ${speedKeys.join(", ")}.`
+    const speedLinks = speedKeys.length > 1
+        ? `<nav class="development-jump-links" aria-label="Jump to an exposure index">${speedKeys
+            .map((speed) => `<a href="#speed-${escapeHtml(speed)}">EI ${escapeHtml(speed)}</a>`).join("")}</nav>`
+        : ""
+    const referenceMarkup = reference
+        ? `<p>${escapeHtml(reference.context)} <a href="${escapeHtml(reference.url)}">${escapeHtml(reference.label)}</a>.</p>`
+        : ""
     const relatedFilms = allFilms
         .filter((candidate) => candidate.producer === film.producer && candidate.filmSlug !== film.filmSlug)
         .slice(0, 6)
@@ -210,15 +215,15 @@ function renderFilmPage(film, allFilms) {
 
         return `
         <section class="development-speed" aria-labelledby="speed-${escapeHtml(speed)}">
-          <h2 id="speed-${escapeHtml(speed)}">ISO ${escapeHtml(speed)}</h2>
+          <h2 id="speed-${escapeHtml(speed)}">EI ${escapeHtml(speed)}</h2>
           <div class="development-table-scroll">
             <table>
-              <caption>${escapeHtml(film.producer)} ${escapeHtml(film.name)} development times at ISO ${escapeHtml(speed)}</caption>
+              <caption>${escapeHtml(filmLabel)} development times at exposure index ${escapeHtml(speed)}</caption>
               <thead>
                 <tr>
                   <th scope="col">Developer</th>
                   <th scope="col">Dilution</th>
-                  <th scope="col">Time</th>
+                  <th scope="col">Time (min:sec)</th>
                   <th scope="col">Notes</th>
                   <th scope="col">Source</th>
                 </tr>
@@ -243,23 +248,24 @@ function renderFilmPage(film, allFilms) {
       <ol>
         <li><a href="/">Home</a></li>
         <li><a href="/developing-times/">Development times</a></li>
-        <li aria-current="page">${escapeHtml(film.producer)} ${escapeHtml(film.name)}</li>
+        <li><a href="/developing-times/#${film.producerSlug}">${escapeHtml(film.producer)}</a></li>
+        <li aria-current="page">${escapeHtml(filmLabel)}</li>
       </ol>
     </nav>
     <article>
       <header class="development-intro">
         <p class="development-kicker">${escapeHtml(film.producer)} black and white film</p>
-        <h1>${escapeHtml(film.name)} development times</h1>
-        <p>Browse ${rows.length} development combinations for ${escapeHtml(film.producer)} ${escapeHtml(film.name)}, covering ${developers.size} developers across ${speedKeys.length} rated ${speedKeys.length === 1 ? "speed" : "speeds"}.</p>
+        <h1>${escapeHtml(filmLabel)} development times</h1>
+        <p>Find the developer and dilution for the exposure index (EI) you shot at. The tables include ${rows.length} development ${rows.length === 1 ? "combination" : "combinations"}.</p>
         <dl class="development-stats">
-          <div><dt>Rated speeds</dt><dd>${speedKeys.length}</dd></div>
+          <div><dt>Exposure indices</dt><dd>${speedKeys.length}</dd></div>
           <div><dt>Developers</dt><dd>${developers.size}</dd></div>
           <div><dt>Combinations</dt><dd>${rows.length}</dd></div>
-        </dl>
+        </dl>${speedLinks ? `\n        ${speedLinks}` : ""}
       </header>
       <aside class="development-note">
         <strong>Use these times as a starting point.</strong>
-        Results vary with temperature, agitation, equipment and water chemistry. The source dataset labels these entries as official; check the latest manufacturer datasheet before processing important film.
+        Results vary with temperature, agitation and equipment. “Official” is the label in the DevelopFilm app dataset. Check the film or developer datasheet for the processing conditions of your combination.${referenceMarkup ? `\n        ${referenceMarkup}` : ""}
       </aside>${speedSections}${relatedMarkup}
     </article>
   </main>`
@@ -278,7 +284,7 @@ function renderFilmPage(film, allFilms) {
             breadcrumbStructuredData([
                 { name: "Home", url: `${siteUrl}/` },
                 { name: "Development times", url: `${siteUrl}/developing-times/` },
-                { name: `${film.producer} ${film.name}`, url: canonical },
+                { name: filmLabel, url: canonical },
             ]),
         ],
     }
@@ -323,7 +329,10 @@ function renderIndexPage(films) {
     <header class="development-intro development-index-intro">
       <p class="development-kicker">Black and white film reference</p>
       <h1>Film development times</h1>
-      <p>Choose a film to see every available ISO, developer, dilution and development time in the DevelopFilm dataset.</p>
+      <p>Choose your film to compare exposure indices, developers, dilutions and development times.</p>
+      <nav class="development-jump-links" aria-label="Jump to a film manufacturer">
+        ${[...producerGroups.keys()].map((producer) => `<a href="#${slugify(producer)}">${escapeHtml(producer)}</a>`).join("")}
+      </nav>
     </header>
     <div class="development-producers">${sections}
     </div>
@@ -367,22 +376,16 @@ ${urls.map((url) => `  <url>\n    <loc>${escapeHtml(url)}</loc>\n  </url>`).join
 }
 
 const allFilms = getFilms()
-const filmsToGenerate = Number.isInteger(requestedLimit)
-    ? allFilms.slice(0, Math.max(requestedLimit, 0))
-    : allFilms
 
-await rm(outputRoot, { recursive: true, force: true })
 await mkdir(outputRoot, { recursive: true })
 await writeFile(path.join(outputRoot, "index.html"), renderIndexPage(allFilms))
 
-for (const film of filmsToGenerate) {
+for (const film of allFilms) {
     const filmDirectory = path.join(outputRoot, film.producerSlug, film.filmSlug)
     await mkdir(filmDirectory, { recursive: true })
     await writeFile(path.join(filmDirectory, "index.html"), renderFilmPage(film, allFilms))
 }
 
-if (!Number.isInteger(requestedLimit)) {
-    await writeFile(path.join(projectRoot, "sitemap.xml"), renderSitemap(allFilms))
-}
+await writeFile(path.join(projectRoot, "sitemap.xml"), renderSitemap(allFilms))
 
-console.log(`Generated ${filmsToGenerate.length} film pages and the development-times index.`)
+console.log(`Generated ${allFilms.length} film pages and the development-times index.`)
